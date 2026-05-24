@@ -1,6 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 
 test('login a user', function () {

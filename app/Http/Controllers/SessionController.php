@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -27,14 +29,15 @@ class SessionController extends Controller
             'password' => ['required', 'string', 'min:8', 'max:255'],
         ]);
         if (! Auth::attempt($attributes)) {
-            //failed
+            // failed
             return back()
                 ->withErrors(['email' => 'The provided credentials do not match our records.'])
                 ->withErrors(['password' => 'We were unable to authenticate using the provided credentials.'])
                 ->withInput($request->only('email'));
         }
-        //succeded
+        // succeded
         $request->session()->regenerate();
+
         return redirect()->intended('/')->with('success', 'You are now logged in.');
     }
 
@@ -43,6 +46,7 @@ class SessionController extends Controller
         Auth::logout();
         $request->session()->invalidate();  // Add this
         $request->session()->regenerateToken();  // Add this for CSRF protection
+
         return redirect('/');
     }
 }

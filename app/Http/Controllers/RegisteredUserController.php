@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Models\User;
@@ -13,6 +15,7 @@ class RegisteredUserController extends Controller
     {
         return view('auth.register');
     }
+
     public function store(Request $request)
     {
         $request->validate([
@@ -23,9 +26,10 @@ class RegisteredUserController extends Controller
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => $request->password, //bcrypt
+            'password' => $request->password, // bcrypt
         ]);
         Auth::login($user);
+
         return redirect('/')->with('success', 'Registration completed');
     }
 }
