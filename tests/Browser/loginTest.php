@@ -9,7 +9,7 @@ test('login a user', function () {
         ->fill('email', $user->email)
         ->fill('password', 'Hamza123!')
         ->click('@login-button')
-        ->assertPathIs('/');
+        ->assertRoute('idea.index');
     $this->assertAuthenticated();
 });
 

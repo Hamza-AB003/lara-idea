@@ -38,7 +38,7 @@ class SessionController extends Controller
         // succeded
         $request->session()->regenerate();
 
-        return redirect()->intended('/')->with('success', 'You are now logged in.');
+        return redirect()->intended(route('idea.index'))->with('success', 'You are now logged in.');
     }
 
     public function destroy(Request $request)

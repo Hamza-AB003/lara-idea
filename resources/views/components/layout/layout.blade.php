@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Idea</title>
-    @vite(['resources/css/app.css'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body class="bg-background text-foreground">
@@ -15,12 +15,14 @@
         {{ $slot }}
     </main>
     @session('success')
-        <div x-data="{ show: true }" 
+        <div 
+            x-data="{ show: true }" 
             x-init="setTimeout(() => show = false, 3000)" 
             x-show="show"
             x-transition:leave="transition ease-in duration-300" 
             x-transition:leave-start="opacity-100"
-            x-transition:leave-end="opacity-0" class="bg-primary px-4 py-3 absolute bottom-4 right-4 rounded-lg">
+            x-transition:leave-end="opacity-0" 
+            class="bg-primary px-4 py-3 absolute bottom-4 right-4 rounded-lg">
             {{ $value }}
         </div>
     @endsession

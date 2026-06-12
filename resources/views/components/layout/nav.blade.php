@@ -11,6 +11,7 @@
                 <a href="/register" class="btn">Register</a>
             @endguest
             @auth
+                <a href="{{ route('profile.edit') }} ">Edit profile</a>
              <form method="POST" action="/logout">
                 @csrf
                 <button data-test="logout-button">Log out</button>

@@ -8,7 +8,7 @@ test('register a user', function () {
         ->fill('email', 'hamza@hello.com')
         ->fill('password', 'Hamza123!')
         ->click('Create account')
-        ->assertPathIs('/');
+        ->assertRoute('idea.index');
     $this->assertAuthenticated();
 
     expect(Auth::user())->toMatchArray([
